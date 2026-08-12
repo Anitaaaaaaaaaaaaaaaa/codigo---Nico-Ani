@@ -1,18 +1,49 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from "expo-router";
+import { useEffect } from "react";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { configureNotifications } from "../services/notifications";
 
-SplashScreen.preventAutoHideAsync();
+export default function RootLayout() {
+  useEffect(() => {
+    configureNotifications();
+  }, []);
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <Stack>
+      <Stack.Screen
+        name="index"
+        options={{
+          title: "Carteira de Vacinação",
+        }}
+      />
+
+      <Stack.Screen
+        name="login"
+        options={{
+          title: "Entrar",
+        }}
+      />
+
+      <Stack.Screen
+        name="carteira"
+        options={{
+          title: "Minha Carteira",
+        }}
+      />
+
+      <Stack.Screen
+        name="nova"
+        options={{
+          title: "Nova Vacinação",
+        }}
+      />
+
+      <Stack.Screen
+        name="explore"
+        options={{
+          title: "Explorar",
+        }}
+      />
+    </Stack>
   );
 }
